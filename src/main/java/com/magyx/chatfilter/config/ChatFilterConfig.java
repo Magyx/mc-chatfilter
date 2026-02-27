@@ -13,10 +13,7 @@ import net.minecraftforge.common.config.Property;
 public final class ChatFilterConfig {
 
     private static final String CATEGORY = Configuration.CATEGORY_GENERAL;
-    private static final String[] DEFAULT_CONTAINS_FILTERS = new String[] {
-            "Jetpack engine on",
-            "Jetpack engine off"
-    };
+    private static final String[] DEFAULT_CONTAINS_FILTERS = new String[] { "Jetpack engine on", "Jetpack engine off" };
 
     private static Configuration configuration;
     private static File configFile;
@@ -27,8 +24,7 @@ public final class ChatFilterConfig {
     public static String[] containsFilters = DEFAULT_CONTAINS_FILTERS.clone();
     public static String[] regexFilters = new String[0];
 
-    private ChatFilterConfig() {
-    }
+    private ChatFilterConfig() {}
 
     public static void init(final File file) {
         if (configuration == null) {
@@ -43,39 +39,32 @@ public final class ChatFilterConfig {
             return;
         }
 
-        final Property enabledProp = configuration.get(
-                CATEGORY,
-                "enabled",
-                true,
-                "Master switch for the chat filter.");
+        final Property enabledProp = configuration.get(CATEGORY, "enabled", true, "Master switch for the chat filter.");
         enabled = enabledProp.getBoolean(true);
 
-        final Property caseSensitiveProp = configuration.get(
-                CATEGORY,
-                "caseSensitive",
-                false,
-                "If true, text matching is case-sensitive.");
+        final Property caseSensitiveProp = configuration
+            .get(CATEGORY, "caseSensitive", false, "If true, text matching is case-sensitive.");
         caseSensitive = caseSensitiveProp.getBoolean(false);
 
         final Property formattedTextProp = configuration.get(
-                CATEGORY,
-                "matchFormattedText",
-                false,
-                "If true, check formatted chat text (with formatting codes) instead of plain text.");
+            CATEGORY,
+            "matchFormattedText",
+            false,
+            "If true, check formatted chat text (with formatting codes) instead of plain text.");
         matchFormattedText = formattedTextProp.getBoolean(false);
 
         final Property containsProp = configuration.get(
-                CATEGORY,
-                "containsFilters",
-                DEFAULT_CONTAINS_FILTERS,
-                "Hide a chat line if it contains any of these snippets.");
+            CATEGORY,
+            "containsFilters",
+            DEFAULT_CONTAINS_FILTERS,
+            "Hide a chat line if it contains any of these snippets.");
         containsFilters = clean(containsProp.getStringList());
 
         final Property regexProp = configuration.get(
-                CATEGORY,
-                "regexFilters",
-                new String[0],
-                "Optional Java regex patterns. A chat line is hidden if any pattern matches.");
+            CATEGORY,
+            "regexFilters",
+            new String[0],
+            "Optional Java regex patterns. A chat line is hidden if any pattern matches.");
         regexFilters = clean(regexProp.getStringList());
 
         if (configuration.hasChanged()) {
@@ -126,7 +115,9 @@ public final class ChatFilterConfig {
             }
 
             try {
-                if (Pattern.compile(regex, flags).matcher(haystack).find()) {
+                if (Pattern.compile(regex, flags)
+                    .matcher(haystack)
+                    .find()) {
                     return true;
                 }
             } catch (final PatternSyntaxException ignored) {

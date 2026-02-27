@@ -1,10 +1,11 @@
 package com.magyx.chatfilter.client;
 
+import net.minecraftforge.client.event.ClientChatReceivedEvent;
+
 import com.magyx.chatfilter.config.ChatFilterConfig;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.client.event.ClientChatReceivedEvent;
 
 public class ChatMessageFilterHandler {
 

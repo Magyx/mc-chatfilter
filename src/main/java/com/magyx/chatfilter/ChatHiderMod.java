@@ -8,8 +8,14 @@ import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
-@Mod(modid = ChatHiderMod.MODID, name = ChatHiderMod.MODNAME, version = Tags.VERSION, acceptableRemoteVersions = "*", guiFactory = ChatHiderMod.GUI_FACTORY)
+@Mod(
+    modid = ChatHiderMod.MODID,
+    name = ChatHiderMod.MODNAME,
+    version = Tags.VERSION,
+    acceptableRemoteVersions = "*",
+    guiFactory = ChatHiderMod.GUI_FACTORY)
 public class ChatHiderMod {
+
     public static final String MODID = "chatfilter";
     public static final String MODNAME = "Chat Filter";
 
