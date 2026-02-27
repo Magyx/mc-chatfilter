@@ -1,0 +1,3 @@
+mod.chatfilter.name=Chat Filter
+mod.chatfilter.desc=Client-side configurable chat filter.
+config.chatfilter.title=Chat Filter

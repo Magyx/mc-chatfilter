@@ -1,0 +1,18 @@
+[
+  {
+    "modid": "chatfilter",
+    "name": "Chat Filter",
+    "description": "Client-side configurable chat filter for GTNH / Forge 1.7.10. Hides matching chat lines such as jetpack status messages before they render.",
+    "version": "${modVersion}",
+    "mcversion": "${minecraftVersion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Magyx"],
+    "credits": "Built from the GTNH ExampleMod1.7.10 layout.",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": [],
+    "requiredMods": [],
+    "useDependencyInformation": true
+  }
+]
